@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0a0c17">
+    <title>Star Collector: Night Circuit</title>
+    <link rel="icon" href="assets/star.png" type="image/png">
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.min.js"></script>
+    <script defer src="levels.js"></script>
+    <script defer src="game.js"></script>
+</head>
+<body>
+    <main class="shell">
+        <header class="masthead">
+            <div class="brand"><img src="assets/star.png" alt="" width="24" height="22"> STAR COLLECTOR</div>
+            <span class="edition">NIGHT CIRCUIT / 01</span>
+        </header>
+        <div class="layout">
+            <section class="cabinet" aria-label="Game">
+                <header class="hud">
+                    <div class="sector"><span class="label" id="stage-number">SECTOR 01 / 03</span><strong id="stage-name">Dusk Relay</strong></div>
+                    <div class="meter"><span class="label" id="star-count">STARS 0 / 5</span><div id="star-meter" aria-hidden="true"></div></div>
+                    <div class="time"><span class="label">RUN TIME</span><strong id="timer">00:00.0</strong></div>
+                </header>
+                <div class="viewport">
+                    <div id="game"></div>
+                    <section class="overlay" id="overlay" aria-labelledby="overlay-title">
+                        <div class="overlay-card">
+                            <span class="label" id="overlay-kicker">THREE SECTORS · ONE CIRCUIT</span>
+                            <h1 id="overlay-title">Night Circuit</h1>
+                            <p id="overlay-copy">Collect the stars in each sector to power its gate. Follow the platforms, clear the gaps, and watch for sentries.</p>
+                            <button class="primary" id="action" type="button" disabled>Loading…</button>
+                        </div>
+                    </section>
+                </div>
+                <footer class="brief"><span id="objective" role="status">Collect every star to open the gate.</span><span id="retries">RETRIES 0</span></footer>
+            </section>
+            <aside class="sidebar" aria-label="Game settings and controls">
+                <section class="panel">
+                    <h2 class="label">PILOT SKIN</h2>
+                    <div class="skins" role="group" aria-label="Pilot skin">
+                        <button class="skin" type="button" data-skin="violet" aria-pressed="true"><span class="avatar" aria-hidden="true"></span>Violet</button>
+                        <button class="skin" type="button" data-skin="mint" aria-pressed="false"><span class="avatar" aria-hidden="true"></span>Mint</button>
+                        <button class="skin" type="button" data-skin="sunset" aria-pressed="false"><span class="avatar" aria-hidden="true"></span>Sunset</button>
+                    </div>
+                </section>
+                <section class="panel">
+                    <h2 class="label">FLIGHT CONTROLS</h2>
+                    <dl class="controls">
+                        <div><dt>Move</dt><dd><kbd>A</kbd> <kbd>D</kbd> / <kbd>←</kbd> <kbd>→</kbd></dd></div>
+                        <div><dt>Jump</dt><dd><kbd>Space</kbd> / <kbd>W</kbd> / <kbd>↑</kbd></dd></div>
+                        <div><dt>Drop fast</dt><dd><kbd>S</kbd> / <kbd>↓</kbd></dd></div>
+                        <div><dt>Pause</dt><dd><kbd>Esc</kbd></dd></div>
+                    </dl>
+                </section>
+                <section class="panel record">
+                    <div><h2 class="label">PERSONAL BEST</h2><strong id="best">—</strong></div>
+                    <button class="toggle" id="sound" type="button" aria-pressed="false">Sound off</button>
+                </section>
+            </aside>
+        </div>
+        <footer class="footer"><span>ARCADE PLATFORMER</span><a href="https://phaser.io/tutorials/making-your-first-phaser-3-game">Based on the Phaser 3 tutorial ↗</a></footer>
+    </main>
+</body>
+</html>
